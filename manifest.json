@@ -3,6 +3,7 @@
 	"name": "alexa-home-automation",
 	"display_name": "Alexa Home Automation",
 	"version": "1.0.0",
+	"icon": "icon.png",
 	"description": "Control Alexa devices and smart home routines from a local MCP bundle.",
 	"long_description": "A local stdio MCP server for Alexa home automation. It connects directly to Alexa using your Amazon cookies and exposes announcements, sensors, lights, music status, volume, smart home discovery, and Do Not Disturb controls without requiring any remote worker.",
 	"author": {
