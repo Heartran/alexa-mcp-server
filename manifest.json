@@ -1,0 +1,129 @@
+{
+	"manifest_version": "0.3",
+	"name": "alexa-home-automation",
+	"display_name": "Alexa Home Automation",
+	"version": "1.0.0",
+	"description": "Control Alexa devices and smart home routines from a local MCP bundle.",
+	"long_description": "A local stdio MCP server for Alexa home automation. It connects directly to Alexa using your Amazon cookies and exposes announcements, sensors, lights, music status, volume, smart home discovery, and Do Not Disturb controls without requiring any remote worker.",
+	"author": {
+		"name": "Heartran",
+		"url": "https://github.com/Heartran"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Heartran/alexa-mcp-server.git"
+	},
+	"homepage": "https://github.com/Heartran/alexa-mcp-server",
+	"documentation": "https://github.com/Heartran/alexa-mcp-server",
+	"support": "https://github.com/Heartran/alexa-mcp-server/issues",
+	"license": "MIT",
+	"keywords": ["alexa", "echo", "smart-home", "home-automation", "mcp"],
+	"privacy_policies": ["https://www.amazon.com/gp/help/customer/display.html?nodeId=468496"],
+	"compatibility": {
+		"platforms": ["darwin", "win32", "linux"],
+		"runtimes": {
+			"node": ">=18.0.0"
+		}
+	},
+	"server": {
+		"type": "node",
+		"entry_point": "server/index.mjs",
+		"mcp_config": {
+			"command": "node",
+			"args": ["${__dirname}/server/index.mjs"],
+			"env": {
+				"UBID_MAIN": "${user_config.ubid_main}",
+				"AT_MAIN": "${user_config.at_main}",
+				"TZ": "${user_config.timezone}"
+			}
+		}
+	},
+	"tools": [
+		{
+			"name": "alexa_announce",
+			"description": "Send a voice announcement through Alexa devices."
+		},
+		{
+			"name": "get_bedroom_state",
+			"description": "Get temperature, illuminance, motion and light status."
+		},
+		{
+			"name": "list_lights",
+			"description": "List smart lights and their capabilities."
+		},
+		{
+			"name": "set_light_power",
+			"description": "Turn a light on or off."
+		},
+		{
+			"name": "set_light_brightness",
+			"description": "Set light brightness from 0 to 100 percent."
+		},
+		{
+			"name": "set_light_color",
+			"description": "Set a light color by name or Kelvin temperature."
+		},
+		{
+			"name": "get_music_status",
+			"description": "Read the current Alexa music playback status."
+		},
+		{
+			"name": "get_device_volumes",
+			"description": "Get volume levels for Alexa devices."
+		},
+		{
+			"name": "set_device_volume",
+			"description": "Set the absolute volume on an Alexa device."
+		},
+		{
+			"name": "adjust_device_volume",
+			"description": "Adjust the current Alexa device volume by a delta."
+		},
+		{
+			"name": "get_all_sensor_data",
+			"description": "Return a complete bedroom sensor snapshot."
+		},
+		{
+			"name": "list_smarthome_devices",
+			"description": "List Alexa smart home endpoints, categories and capabilities."
+		},
+		{
+			"name": "get_dnd_status",
+			"description": "Show Do Not Disturb status for Alexa devices."
+		},
+		{
+			"name": "set_dnd_status",
+			"description": "Enable or disable Do Not Disturb on an Alexa device."
+		}
+	],
+	"prompts": [
+		{
+			"name": "announcement_template",
+			"description": "Generate an Alexa announcement draft from a situation and urgency level.",
+			"arguments": ["situation", "urgency"],
+			"text": "Create an Alexa announcement for the following situation: ${arguments.situation}. Use a ${arguments.urgency} urgency tone."
+		}
+	],
+	"user_config": {
+		"ubid_main": {
+			"type": "string",
+			"title": "Amazon ubid-main",
+			"description": "The ubid-main cookie value from your Amazon or Alexa session.",
+			"sensitive": true,
+			"required": true
+		},
+		"at_main": {
+			"type": "string",
+			"title": "Amazon at-main",
+			"description": "The at-main cookie value from your Amazon or Alexa session.",
+			"sensitive": true,
+			"required": true
+		},
+		"timezone": {
+			"type": "string",
+			"title": "Timezone",
+			"description": "Optional IANA timezone used for announcement quiet hours, for example Europe/Rome.",
+			"required": false
+		}
+	}
+}

@@ -1,27 +1,20 @@
 {
-	"name": "alexa-mcp-server",
+	"name": "alexa-home-automation-mcpb",
 	"version": "1.0.0",
 	"private": true,
+	"description": "Local MCP Bundle for Alexa home automation",
+	"type": "module",
+	"main": "server/index.mjs",
+	"engines": {
+		"node": ">=18"
+	},
 	"scripts": {
-		"deploy": "wrangler deploy",
-		"dev": "wrangler dev",
-		"format": "biome format --write",
-		"lint": "biome lint",
-		"lint:fix": "biome lint --fix",
-		"start": "wrangler dev",
-		"cf-typegen": "wrangler types",
-		"type-check": "tsc --noEmit"
+		"start": "node server/index.mjs",
+		"mcpb:validate": "npx @anthropic-ai/mcpb validate .",
+		"mcpb:pack": "npx @anthropic-ai/mcpb pack ."
 	},
 	"dependencies": {
 		"@modelcontextprotocol/sdk": "1.18.0",
-		"agents": "0.1.4",
-		"hono": "^4.9.9",
 		"zod": "^3.25.76"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "^2.2.4",
-		"@types/node": "^24.5.2",
-		"typescript": "5.9.2",
-		"wrangler": "^4.40.2"
 	}
 }

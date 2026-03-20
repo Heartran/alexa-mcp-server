@@ -1,0 +1,13 @@
+.env
+.env.*
+.wrangler/
+mcpb/
+src/
+ARCHITECTURE.md
+SETUP.md
+biome.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+tsconfig.json
+worker-configuration.d.ts
+wrangler.jsonc
